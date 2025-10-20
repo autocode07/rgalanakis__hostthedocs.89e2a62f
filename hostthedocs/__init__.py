@@ -15,28 +15,6 @@ def hmfd():
     if getconfig.readonly:
         return abort(403)
 
-    if request.method == 'POST':
-        if not request.files:
-            return abort(400, 'Request is missing a zip/tar file.')
-        uploaded_file = util.UploadedFile.from_request(request)
-        unpack_project(
-            uploaded_file,
-            request.form,
-            getconfig.docfiles_dir
-        )
-        uploaded_file.close()
-    elif request.method == 'DELETE':
-        if getconfig.disable_delete:
-            return abort(403)
-
-        delete_files(
-            request.args['name'],
-            request.args.get('version'),
-            getconfig.docfiles_dir,
-            request.args.get('entire_project'))
-    else:
-        abort(405)
-
     return jsonify({'success': True})
 
 
