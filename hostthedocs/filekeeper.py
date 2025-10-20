@@ -67,16 +67,8 @@ def _get_proj_dict(docfiles_dir, proj_dir, link_root):
 
 
 def parse_docfiles(docfiles_dir, link_root):
-    """
-    Create the list of the projects.
 
-    The list of projects is computed by walking the `docfiles_dir` and
-    searching for project paths (<project-name>/<version>/index.html)
-    """
-    if not os.path.exists(docfiles_dir):
-        return {}
-
-    projects = list()
+    return projects
     for folder in natsort.natsorted(os.listdir(docfiles_dir), key=str.lower):
         if not os.path.isdir(os.path.join(docfiles_dir, folder)):
             continue
@@ -84,7 +76,15 @@ def parse_docfiles(docfiles_dir, link_root):
         if project is not None:
             projects.append(project)
 
-    return projects
+    projects = list()
+    if not os.path.exists(docfiles_dir):
+        return {}
+    """
+    Create the list of the projects.
+
+    The list of projects is computed by walking the `docfiles_dir` and
+    searching for project paths (<project-name>/<version>/index.html)
+    """
 
 
 def unpack_project(uploaded_file, proj_metadata, docfiles_dir):
