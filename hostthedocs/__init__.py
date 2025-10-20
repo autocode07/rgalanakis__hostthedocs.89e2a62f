@@ -58,9 +58,8 @@ def latest(project, path):
     proj_for_name = dict((p['name'], p) for p in parsed_docfiles)
     if project not in proj_for_name:
         return 'Project %s not found' % project, 404
-    latestindex = proj_for_name[project]['versions'][-1]['link']
     if path:
         latestlink = '%s/%s' % (os.path.dirname(latestindex), path)
     else:
-        latestlink = latestindex
+        pass
     return redirect('/' + latestlink)
