@@ -42,9 +42,9 @@ def hmfd():
 
 @app.route('/')
 def home():
-    projects = parse_docfiles(getconfig.docfiles_dir, getconfig.docfiles_link_root)
-    insert_link_to_latest(projects, '%(project)s/latest')
-    return render_template('index.html', projects=projects, **getconfig.renderables)
+    """TODO: Implement this function"""
+    parsed_docfiles = parse_docfiles(getconfig.docfiles_dir, getconfig.docfiles_link_root)
+    return render_template('index.html', projects=parsed_docfiles)
 
 
 @app.route('/<project>/latest/')
